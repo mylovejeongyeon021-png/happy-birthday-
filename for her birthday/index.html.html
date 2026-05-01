@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #e6ccff, #f3e8ff);
+  color: #5a3d7a;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.screen {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+  transition: 0.5s ease;
+}
+
+.hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(1.1);
+}
+
+button {
+  padding: 12px 25px;
+  border: none;
+  border-radius: 20px;
+  background: #d8b4fe;
+  color: #4b2e6f;
+  font-weight: bold;
+  margin-top: 15px;
+  cursor: pointer;
+}
+
+.menu button {
+  display: block;
+  margin: 10px;
+  width: 200px;
+}
+
+.bunny {
+  font-size: 70px;
+  animation: float 2s infinite ease-in-out;
+}
+
+@keyframes float {
+  50% { transform: translateY(-10px); }
+}
+
+absolute;
+  width: 6px;
+  height: 6px;
+  background: #e9d5ff;
+  border-radius: 50%;
+  box-shadow: 0 0 10px #e9d5ff, 0 0 20px #d8b4fe;
+  opacity: 0;
+  animation: floatParticle 6s linear infinite;
+}
+
+@keyframes floatParticle {
+  0% {
+    transform: translateY(100vh) scale(0.5);
+    opacity: 0;
+  }
+  20% { opacity: 1; }
+  100% {
+    transform: translateY(-10vh) scale(1);
+    opacity: 0;
+  }
+}
+
+/* 🦋 butterflies */
+.butterfly {
+  position: absolute;
+  font-size: 24px;
+  animation: flyButterfly linear infinite;
+  opacity: 0.85;
+}
+
+@keyframes flyButterfly {
+  0% {
+    transform: translateX(-100px) translateY(0);
+  }
+  50% {
+    transform: translateX(50vw) translateY(-30px);
+  }
+  100% {
+    transform: translateX(110vw) translateY(20px);
+  }
+}
+
+.heart {
+  position: absolute;
+  animation: rise 6s linear infinite;
+}
+
+@keyframes rise {
+  0% { transform: translateY(100vh); opacity: 0; }
+  50% { opacity: 1; }
+  100% { transform: translateY(-10vh); opacity: 0; }
+}
+
+.message-box {
+  background: rgba(255,255,255,0.6);
+  padding: 20px;
+  border-radius: 20px;
+  max-width: 300px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Screens -->
+<div class="screen" id="s1">
+  <div class="bunny">🐰</div>
+  <h1>This is your special day 💜</h1>
+  <button onclick="showScreen('s2')">tap here 🎁</button>
+</div>
+
+<div class="screen hidden" id="s2">
+  <h1>wait… 👀</h1>
+  <button onclick="showScreen('s3')">continue ✨</button>
+</div>
+
+<div class="screen hidden" id="s3">
+  <h1>🎉 HAPPY BIRTHDAY 🎂</h1>
+  <button onclick="showScreen('s4')">open your gift 💌</button>
+</div>
+
+<div class="screen hidden" id="s4">
+  <h1>choose your surprise ✨</h1>
+  <button onclick="showScreen('music')">🎶 music</button>
+  <button onclick="showScreen('message')">💌 message</button>
+  <button onclick="showScreen('photo')">📸 picture</button>
+</div>
+
+<!-- 🎶 MUSIC -->
+<div class="screen hidden" id="music">
+  <h1>🎶 for you</h1>
+
+  <audio id="player" controls></audio>
+
+  <div id="lyrics" style="margin-top:15px; max-width:300px;">
+    select a song 💜
+  </div>
+
+ <button onclick="playSong(0)">a tale of us 🎧</button>
+<button onclick="playSong(1)">hold my hand 🎶</button>
+
+  <button onclick="goBack()">⬅ back</button>
+</div>
+
+<!-- 💌 MESSAGE -->
+<div class="screen hidden" id="message">
+  <div class="message-box">
+    <p>— Hi Villanueva! Happy Birthday 🎉
+
+I hope you enjoy your day today and sana hindi ko nasira dahil sobrang aga kitang binati HAHAHA. I genuinely wish that all your dreams and wishes in life come true, and that you become the person you’ve always wanted to be.
+
+Now that you’re stepping into adulthood, I hope you get to do the things you truly want and find happiness in your own way. I hope you discover the kind of happiness you’re looking for and that you stay happy always, whether it’s with your family or someone special in your life.
+
+I really believe in you. With your strong personality, I know you can reach all your goals, just keep going, Jenece. Kaya mo ‘yan, ikaw nayan ehh.
+
+I also know that you’re with someone now. Hindi na ako magpapanggap na hindi ko alam, since nabanggit din naman sa akin. I just want to say that I wish you the best, and I truly hope you’re happy.
+
+Even though a lot of the promises we made didn’t work out, I’m still holding on to some of them and trying, kahit papaano, to keep them alive. Ikaw na bahala mag-isip kung ano ‘yon...kahit alam kong nakalimutan mo na HAHAHA.
+
+Good luck on your journey. Stay strong, but don’t forget you don’t always have to carry everything alone. It’s okay to let go of heavy feelings sometimes. Wag ka masyadong maging hard sa sarili mo. 
+
+You deserve all the best in life, always.
+
+Again, happy birthday 💜
+
+Wishing you a year filled with genuine happiness, growth, and beautiful moments that you’ll always remember. I hope life treats you kindly and gives you everything your heart truly deserves. 🌷
+ —</p>
+  </div>
+  <button onclick="showScreen('s4')">⬅ back</button>
+</div>
+
+<!-- 📸 PHOTO -->
+<div class="screen hidden" id="photo">
+  <h1>📸 memories</h1>
+  <img src="right.png" width="500px; border-radius:20px; box-shadow:0 0 15px #e9d5ff;">
+ <!-- ✉️ envelope button -->
+  <button onclick="showScreen('envelope')">💌 open letter</button>
+
+  <button onclick="showScreen('s4')">⬅ back</button>
+</div>
+ 
+<div class="screen hidden" id="envelope">
+  <h1>💌 a letter for you</h1>
+
+  <div class="envelope" onclick="openLetter()">
+    ✉️
+  </div>
+
+  <p id="hint">tap the envelope</p>
+
+  <button onclick="showScreen('photo')">⬅ back</button>
+</div>
+
+<div class="screen hidden" id="letter">
+  <div class="message-box">
+    <p>
+      Happy Birthday again Villanueva! 💜  
+      I tried my best para mag come out yung picture ng ganito. I know this is just AI pero sana 
+      sana magustuhan mo parin. I really wanted to give you a picture something like this, na you're 
+      with your parents, so I just hope this doesnt look like as if I'm insulting you or what since hindi ko talaga
+      alam kung saan ako hahagilap ng gagawa. Anywaaay I hope na magustuhan mo to. (if want mo pala makita yung iba just dm me. ps: its all the same pero choices parin)
+      I hope this day makes you smile!✨
+    </p>
+  </div>
+
+  <button onclick="showScreen('s4')">⬅ back to menu</button>
+</div>
+<script>
+// ✨ particles (more frequent)
+setInterval(() => {
+  const p = document.createElement('div');
+  p.className = 'particle';
+
+  p.style.left = Math.random() * 100 + 'vw';
+  p.style.animationDuration = (4 + Math.random() * 4) + 's';
+
+  document.body.appendChild(p);
+
+  setTimeout(() => p.remove(), 6000);
+}, 400);
+
+
+// 🦋 butterflies (less frequent)
+setInterval(() => {
+  const b = document.createElement('div');
+  b.className = 'butterfly';
+  b.innerHTML = "🦋";
+
+  b.style.top = Math.random() * 80 + 'vh';
+  b.style.fontSize = (20 + Math.random() * 20) + 'px';
+  b.style.animationDuration = (8 + Math.random() * 6) + 's';
+
+  document.body.appendChild(b);
+
+  setTimeout(() => b.remove(), 12000);
+}, 2500);
+
+function openLetter() {
+  showScreen("letter");
+}
+
+const screens = document.querySelectorAll('.screen');
+
+function showScreen(id) {
+  screens.forEach(s => s.classList.add('hidden'));
+  document.getElementById(id).classList.remove('hidden');
+}
+
+// 🎶 SONGS + LYRICS
+const songs = [
+  {
+    src: "tale-of-us.mp3",
+    lyrics: [
+      { time: 0, text: "If time forbids forever" },
+      { time: 4, text: "I'll settle for a lifetime with you" },
+      { time: 8, text: "If luck shall call me never" },
+      { time: 12, text: "I'll still take my chances with you" },
+      { time: 16, text: "If I get lost, my love" },
+      { time: 20, text: "I will find my way back to you" },
+      { time: 24, text: "Because my heart remembers" },
+      { time: 28, text: "That I'm so in love with you 💜" },
+
+      { time: 34, text: "If sunshines fade, and moonlights wane" },
+      { time: 38, text: "I'll stay right here with you" },
+      { time: 42, text: "If patience tiredly stops its wait" },
+      { time: 46, text: "Oh I am willing to wait for you" },
+      { time: 50, text: "If sorrow falls like rain" },
+      { time: 54, text: "Oh I will never fail" },
+      { time: 58, text: "To be the one you needed" },
+      { time: 62, text: "As long as you want me to" },
+
+      { time: 68, text: "Your touch echoes through stars ✨" },
+      { time: 72, text: "Your kiss diminishes every fear" },
+      { time: 76, text: "With you we can brace for infinity" },
+      { time: 80, text: "Our story will make gods envious 💜" },
+      { time: 84, text: "With locked hands, we can face anything" },
+
+      { time: 90, text: "If fate shall write its joke on us" },
+      { time: 94, text: "I will fight the odds for you" },
+      { time: 98, text: "If death shall come before us" },
+      { time: 102, text: "I am happy I spent my life with you" },
+      { time: 106, text: "Oh I'm so in love with you 💜" }
+    ]
+  },
+
+  {
+    src: "hold-my-hand.mp3",
+    lyrics: [
+      { time: 0, text: "Hold my hand, everything will be okay" },
+      { time: 4, text: "I heard from the heavens that clouds have been grey" },
+      { time: 8, text: "Pull me close, wrap me in your aching arms" },
+      { time: 12, text: "I see that you're hurtin'" },
+
+      { time: 18, text: "To tell me you need me? I see that you're bleeding" },
+      { time: 22, text: "You don't need to show me again" },
+      { time: 26, text: "I'll ride in this life with you" },
+      { time: 30, text: "I won't let go 'til the end 💜" },
+
+      { time: 36, text: "So cry tonight" },
+      { time: 40, text: "Don't you let go of my hand" },
+      { time: 44, text: "You can cry every last tear" },
+      { time: 48, text: "I won't leave 'til I understand" },
+      { time: 52, text: "Promise me, just hold my hand" }
+    ]
+  }
+];
+
+let lyricInterval = null;
+
+function playSong(index) {
+  const player = document.getElementById("player");
+  const lyricsBox = document.getElementById("lyrics");
+
+  const song = songs[index];
+
+  player.src = song.src;
+  player.play();
+
+  clearInterval(lyricInterval);
+
+  // show first line immediately
+  lyricsBox.innerHTML = song.lyrics[0].text;
+
+  lyricInterval = setInterval(() => {
+    let currentText = "";
+    const time = player.currentTime;
+
+    for (let i = 0; i < song.lyrics.length; i++) {
+      if (time >= song.lyrics[i].time) {
+        currentText = song.lyrics[i].text;
+      }
+    }
+
+    lyricsBox.innerHTML = currentText;
+  }, 300);
+}
+function goBack() {
+  const player = document.getElementById("player");
+  player.pause();
+  player.currentTime = 0;
+
+  clearInterval(lyricInterval);
+  document.getElementById("lyrics").innerHTML = "select a song 💜";
+
+  showScreen("s4");
+}
+
+// 💜 hearts
+setInterval(() => {
+  const heart = document.createElement('div');
+  heart.className = 'heart';
+  heart.innerHTML = '💜';
+  heart.style.left = Math.random() * 100 + 'vw';
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 6000);
+}, 400);
+
+ function playSong(index) {
+    const player = document.getElementById("player");
+
+    const songs = [
+      "a-tale-of-us.mp3",
+      "hold-my-hand.mp3"
+    ];
+
+    player.src = songs[index];
+    player.play();
+  }
+</script>
+
+</body>
+</html>
